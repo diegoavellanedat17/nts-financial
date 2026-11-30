@@ -34,9 +34,9 @@ it('usa solo gastos personales COP del mes hasta hoy, con centavos exactos, aler
 });
 
 it('abre presupuestos previos con las nuevas categorías en cero sin cambiar los topes existentes',()=>{
- const old=suggestedPlan('natalia','2026-11');delete old.limits.Mercado;delete old.limits['Tarjeta de crédito'];old.limits.Compras=432100;
+ const old=suggestedPlan('natalia','2026-11');delete old.limits.Viajes;delete old.limits.Mercado;delete old.limits['Tarjeta de crédito'];old.limits.Compras=432100;
  const restored=decodePlan(budgetNotePrefix+JSON.stringify(old),'2026-11');
- expect(restored.limits.Mercado).toBe(0);expect(restored.limits['Tarjeta de crédito']).toBe(0);expect(restored.limits.Compras).toBe(432100);
+ expect(restored.limits.Viajes).toBe(0);expect(restored.limits.Mercado).toBe(0);expect(restored.limits['Tarjeta de crédito']).toBe(0);expect(restored.limits.Compras).toBe(432100);
  expect(Object.values(restored.limits).reduce((a,b)=>a+b,0)).toBe(Object.values(old.limits).reduce((a,b)=>a+b,0));
  delete old.limits.Hogar;expect(()=>decodePlan(budgetNotePrefix+JSON.stringify(old),'2026-11')).toThrow();
 });

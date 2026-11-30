@@ -320,3 +320,7 @@ Las categorías Mercado y Tarjeta de crédito están disponibles para registrar,
 Los presupuestos existentes se leen con ambas categorías nuevas en cero, conservando todos los topes previos y el total. Para usarlas hay que repartir o editar el presupuesto; la app no supone una cuota de tarjeta ni aumenta el presupuesto automáticamente.
 
 Antes de publicar el frontend, aplicar `supabase/migrations/20261104000000_grocery_credit_categories.sql` al proyecto `taprvieqmbnbqlatcwdu`. La migración amplía la restricción de categorías y conserva Mercado y Tarjeta de crédito como categorías separadas en `general_summary`, sin cambiar datos ni permisos. El esquema inicial está actualizado. Las pruebas cubren la migración desde la versión anterior, separación de personas, resumen General, compatibilidad con presupuestos guardados y registro/visualización en ambos perfiles.
+
+## Viajes
+
+La categoría **Viajes** está disponible para Diego y Natalia en los movimientos, gráficos, presupuestos y resumen General. Los presupuestos guardados incorporan Viajes con tope cero, conservando los demás importes. Aplicar `20261130000000_travel_category.sql` antes de publicar esta versión.
